@@ -1,10 +1,10 @@
 # Recent jobs photos
 
-The Recent jobs gallery on the site (`#jobs` in `index.html`) is built from the
-`JOBS` array in `js/main.js`. This folder holds those photos. Until a photo file
-exists here, the gallery stays hidden — no stock images, no empty frames.
+The Recent jobs gallery on the site is plain HTML in `index.html`
+(`<section id="jobs">`) — no JavaScript. Add a job by adding a
+`<figure class="job">` there and dropping the WebP here.
 
-## Current jobs (filenames expected by js/main.js)
+## Current jobs
 
 | File | What it shows |
 |---|---|
@@ -16,7 +16,7 @@ exists here, the gallery stays hidden — no stock images, no empty frames.
 
 Converted from the original JPEGs uploaded to `main` (commit `fd91762`).
 - Confirm anyone pictured is happy to be published before adding a new photo.
-- Keep captions in `js/main.js` to what the photo actually shows.
+- Keep the caption and alt text in `index.html` to what the photo actually shows.
 
 ## Converting a new photo
 
@@ -31,5 +31,5 @@ p = p.resize((1200, round(h * 1200 / w)), Image.LANCZOS)
 p.save('assets/jobs/<name>.webp', 'WEBP', quality=78, method=6)
 ```
 
-Then add one entry to `JOBS` in `js/main.js` with `src`, `alt` and `cap`, and
-check the gallery appears between "Why us" and "Parts".
+Then add the `<figure>` to `#jobs` in `index.html` and check the gallery
+appears between "Why us" and "Parts".

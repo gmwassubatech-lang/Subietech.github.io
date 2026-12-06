@@ -198,13 +198,18 @@
   </div>
 </section>
 
-<!-- RECENT JOBS — hidden until a real job photo loads. No stock images, no empty frames.
-     To add a job, add one entry to the JOBS array in js/main.js and drop the WebP
-     into assets/jobs/ (see assets/jobs/README.md). -->
-<section class="sec jobs" id="jobs" hidden>
+<!-- RECENT JOBS — real job photos in assets/jobs/. To add a job, add a
+     <figure> here and drop the WebP into assets/jobs/ (see assets/jobs/README.md). -->
+<section class="sec jobs" id="jobs">
   <div class="wrap">
     <div class="sec-head"><div class="kick">Recent jobs</div><h2>Real Subarus.<br>Real work.</h2></div>
-    <div class="jobs-grid" id="jobsGrid"><!-- populated by js/main.js --></div>
+    <div class="jobs-grid">
+      <figure class="job"><img src="assets/jobs/xv-before.webp" alt="Dusty Subaru Impreza hatch in salvage condition before restoration" loading="lazy" decoding="async"><figcaption>Impreza XV salvage — before</figcaption></figure>
+      <figure class="job"><img src="assets/jobs/xv-front-damage.webp" alt="Impreza front end with damaged bumper detached and headlight resting on the grille" loading="lazy" decoding="async"><figcaption>Damaged front end</figcaption></figure>
+      <figure class="job"><img src="assets/jobs/gh2-engine-out.webp" alt="Empty engine bay of a Subaru Impreza GH2 with the engine removed" loading="lazy" decoding="async"><figcaption>Engine stripped out (GH2)</figcaption></figure>
+      <figure class="job"><img src="assets/jobs/xv-paint.webp" alt="Impreza during paint work, front end stripped and body covered with tarpaulin" loading="lazy" decoding="async"><figcaption>Paint work in progress</figcaption></figure>
+      <figure class="job"><img src="assets/jobs/xv-after.webp" alt="Restored Impreza with front bumper and headlights refitted, restoration 90 percent complete" loading="lazy" decoding="async"><figcaption>Same car, 90% complete</figcaption></figure>
+    </div>
   </div>
 </section>
 
