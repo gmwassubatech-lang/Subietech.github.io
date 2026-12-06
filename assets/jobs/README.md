@@ -4,15 +4,18 @@ The Recent jobs gallery on the site (`#jobs` in `index.html`) is built from the
 `JOBS` array in `js/main.js`. This folder holds those photos. Until a photo file
 exists here, the gallery stays hidden — no stock images, no empty frames.
 
-## Current 3 jobs (filenames expected by js/main.js)
+## Current jobs (filenames expected by js/main.js)
 
-| File | What it should show |
+| File | What it shows |
 |---|---|
-| `wrx-engine.webp` | Mechanic working on a WRX engine bay |
-| `ej-timing-belt.webp` | EJ timing belt kit with idlers + water pump |
-| `callout-night.webp` | Night call-out kit (tools + jump leads) |
+| `xv-before.webp` | Impreza XV salvage restoration — before |
+| `xv-front-damage.webp` | Damaged front end, bumper off |
+| `gh2-engine-out.webp` | Impreza GH2 engine bay with engine stripped out |
+| `xv-paint.webp` | Paint work in progress, front end stripped |
+| `xv-after.webp` | Same XV, restoration 90% complete |
 
-- Confirm the mechanic in each shot is happy to be published before adding it.
+Converted from the original JPEGs uploaded to `main` (commit `fd91762`).
+- Confirm anyone pictured is happy to be published before adding a new photo.
 - Keep captions in `js/main.js` to what the photo actually shows.
 
 ## Converting a new photo

@@ -103,19 +103,29 @@
      (see assets/jobs/README.md). */
   const JOBS = [
     {
-      src: "assets/jobs/wrx-engine.webp",
-      alt: "Mechanic working on a Subaru WRX engine bay on a mobile call-out",
-      cap: "Engine bay work, on the driveway"
+      src: "assets/jobs/xv-before.webp",
+      alt: "Dusty Subaru Impreza hatch in salvage condition before restoration",
+      cap: "Impreza XV salvage — before"
     },
     {
-      src: "assets/jobs/ej-timing-belt.webp",
-      alt: "Subaru EJ timing belt kit with idlers and water pump laid out before fitting",
-      cap: "Timing belt kit before fitting"
+      src: "assets/jobs/xv-front-damage.webp",
+      alt: "Impreza front end with damaged bumper detached and headlight resting on the grille",
+      cap: "Damaged front end"
     },
     {
-      src: "assets/jobs/callout-night.webp",
-      alt: "Tools and jump leads laid out for a night-time roadside call-out",
-      cap: "Night call-out kit, ready to roll"
+      src: "assets/jobs/gh2-engine-out.webp",
+      alt: "Empty engine bay of a Subaru Impreza GH2 with the engine removed",
+      cap: "Engine stripped out (GH2)"
+    },
+    {
+      src: "assets/jobs/xv-paint.webp",
+      alt: "Impreza during paint work, front end stripped and body covered with tarpaulin",
+      cap: "Paint work in progress"
+    },
+    {
+      src: "assets/jobs/xv-after.webp",
+      alt: "Restored Impreza with front bumper and headlights refitted, restoration 90 percent complete",
+      cap: "Same car, 90% complete"
     }
   ];
   function buildJobs(){
