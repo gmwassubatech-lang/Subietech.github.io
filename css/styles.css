@@ -180,7 +180,7 @@
   .bk-err{border-color:#ff6b6b!important}
   .bk-hint{font-size:13px;color:var(--muted)}
 
-  /* RECENT JOBS gallery */
+  /* RECENT JOBS gallery — section stays hidden until a real photo loads */
   .jobs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .job{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:linear-gradient(160deg,var(--panel),var(--ink-2))}
   .job img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}

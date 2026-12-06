@@ -95,6 +95,64 @@
   }
   buildSocial('socialContact'); buildSocial('socialFooter');
 
+  /* ====== Recent jobs gallery ======
+     Data-driven, and the section stays hidden until a real photo actually loads:
+     - an image whose file is missing removes its own figure (no empty frames)
+     - if no image loads at all, #jobs stays hidden (no empty section ships)
+     To add a job: add one entry here + drop the WebP into assets/jobs/
+     (see assets/jobs/README.md). */
+  const JOBS = [
+    {
+      src: "assets/jobs/xv-before.webp",
+      alt: "Dusty Subaru Impreza hatch in salvage condition before restoration",
+      cap: "Impreza XV salvage — before"
+    },
+    {
+      src: "assets/jobs/xv-front-damage.webp",
+      alt: "Impreza front end with damaged bumper detached and headlight resting on the grille",
+      cap: "Damaged front end"
+    },
+    {
+      src: "assets/jobs/gh2-engine-out.webp",
+      alt: "Empty engine bay of a Subaru Impreza GH2 with the engine removed",
+      cap: "Engine stripped out (GH2)"
+    },
+    {
+      src: "assets/jobs/xv-paint.webp",
+      alt: "Impreza during paint work, front end stripped and body covered with tarpaulin",
+      cap: "Paint work in progress"
+    },
+    {
+      src: "assets/jobs/xv-after.webp",
+      alt: "Restored Impreza with front bumper and headlights refitted, restoration 90 percent complete",
+      cap: "Same car, 90% complete"
+    }
+  ];
+  function buildJobs(){
+    const section = document.getElementById('jobs');
+    const grid = document.getElementById('jobsGrid');
+    if (!section || !grid || !JOBS.length) return;
+    JOBS.forEach(job=>{
+      const fig = document.createElement('figure');
+      fig.className = 'job';
+      const img = document.createElement('img');
+      img.src = job.src;
+      img.alt = job.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('load', ()=>{ section.hidden = false; });
+      img.addEventListener('error', ()=>{
+        fig.remove();
+        if (!grid.querySelector('.job')) section.hidden = true;
+      });
+      const cap = document.createElement('figcaption');
+      cap.textContent = job.cap;
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+  }
+  buildJobs();
 
   /* ====== Booking form -> WhatsApp ====== */
   function sendBooking(){
@@ -110,7 +168,8 @@
     });
     /* Phone is required — count digits so 07xx, 2547xx and +2547xx all pass */
     const phoneEl=document.getElementById('bkPhone');
-    if (phone.replace(/\D/g,'').length < 9){ phoneEl.classList.add('bk-err'); ok=false; }
+    const digits = phone.replace(/\D/g,'');
+    if (digits.length < 9){ phoneEl.classList.add('bk-err'); phoneEl.focus(); ok=false; }
     else phoneEl.classList.remove('bk-err');
     if(!ok) return;
     let m="*BOOKING — SUBIE TECH*\n";
