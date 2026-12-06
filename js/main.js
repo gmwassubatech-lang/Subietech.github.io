@@ -138,7 +138,10 @@
       const img = document.createElement('img');
       img.src = job.src;
       img.alt = job.alt;
-      img.loading = 'lazy';
+      /* Eager on purpose: the section starts hidden, and browsers never
+         fetch lazy images inside a hidden container — the load event
+         that unhides it would never fire and the gallery would stay
+         invisible. */
       img.decoding = 'async';
       img.addEventListener('load', ()=>{ section.hidden = false; });
       img.addEventListener('error', ()=>{
