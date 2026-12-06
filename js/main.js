@@ -95,10 +95,60 @@
   }
   buildSocial('socialContact'); buildSocial('socialFooter');
 
+  /* ====== Recent jobs gallery ======
+     Data-driven, and the section stays hidden until a real photo actually loads:
+     - an image whose file is missing removes its own figure (no empty frames)
+     - if no image loads at all, #jobs stays hidden (no empty section ships)
+     To add a job: add one entry here + drop the WebP into assets/jobs/
+     (see assets/jobs/README.md). */
+  const JOBS = [
+    {
+      src: "assets/jobs/wrx-engine.webp",
+      alt: "Mechanic working on a Subaru WRX engine bay on a mobile call-out",
+      cap: "Engine bay work, on the driveway"
+    },
+    {
+      src: "assets/jobs/ej-timing-belt.webp",
+      alt: "Subaru EJ timing belt kit with idlers and water pump laid out before fitting",
+      cap: "Timing belt kit before fitting"
+    },
+    {
+      src: "assets/jobs/callout-night.webp",
+      alt: "Tools and jump leads laid out for a night-time roadside call-out",
+      cap: "Night call-out kit, ready to roll"
+    }
+  ];
+  function buildJobs(){
+    const section = document.getElementById('jobs');
+    const grid = document.getElementById('jobsGrid');
+    if (!section || !grid || !JOBS.length) return;
+    JOBS.forEach(job=>{
+      const fig = document.createElement('figure');
+      fig.className = 'job';
+      const img = document.createElement('img');
+      img.src = job.src;
+      img.alt = job.alt;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('load', ()=>{ section.hidden = false; });
+      img.addEventListener('error', ()=>{
+        fig.remove();
+        if (!grid.querySelector('.job')) section.hidden = true;
+      });
+      const cap = document.createElement('figcaption');
+      cap.textContent = job.cap;
+      fig.appendChild(img);
+      fig.appendChild(cap);
+      grid.appendChild(fig);
+    });
+  }
+  buildJobs();
+
   /* ====== Booking form -> WhatsApp ====== */
   function sendBooking(){
     const val=id=>(document.getElementById(id).value||"").trim();
-    const name=val('bkName'), model=val('bkModel'), year=val('bkYear'),
+    const name=val('bkName'), phone=val('bkPhone'), chassis=val('bkChassis'),
+          model=val('bkModel'), year=val('bkYear'),
           svc=document.getElementById('bkService').value, area=val('bkArea'),
           when=val('bkWhen'), notes=val('bkNotes');
     let ok=true;
@@ -106,11 +156,18 @@
       const el=document.getElementById(f);
       if(!v){el.classList.add('bk-err'); ok=false;} else el.classList.remove('bk-err');
     });
+    /* Phone is required — count digits so 07xx, 2547xx and +2547xx all pass */
+    const phoneEl=document.getElementById('bkPhone');
+    const digits = phone.replace(/\D/g,'');
+    if (digits.length < 9){ phoneEl.classList.add('bk-err'); phoneEl.focus(); ok=false; }
+    else phoneEl.classList.remove('bk-err');
     if(!ok) return;
     let m="*BOOKING — SUBIE TECH*\n";
     m+="\nName: "+name;
+    m+="\nPhone: "+phone;
     const car=[model,year].filter(Boolean).join(" ");
     if(car) m+="\nSubaru: "+car;
+    if(chassis) m+="\nChassis: "+chassis;
     m+="\nService: "+svc;
     if(area) m+="\nLocation: "+area;
     if(when) m+="\nPreferred: "+when;
